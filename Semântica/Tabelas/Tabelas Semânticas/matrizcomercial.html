@@ -1,0 +1,85 @@
+<!doctype html>
+
+<html lang="br">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+  </head>
+
+  <body>
+    <table border="1">
+      <caption>
+        RELATÓRIO DE DESEMPENHO
+      </caption>
+
+      <thead>
+        <!-- Primeira linha do cabeçalho multinível -->
+
+        <tr>
+          <th scope="col" rowspan="2">Região</th>
+
+          <th scope="colgroup" colspan="2">Vendas</th>
+
+          <th scope="col" rowspan="2">Meta Atingida?</th>
+        </tr>
+
+        <!-- Segunda linha do cabeçalho (subcolunas de Vendas) -->
+
+        <tr>
+          <th scope="col">Q1 (Jan-Mar)</th>
+
+          <th scope="col">Q2 (Abr-Jun)</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">Norte</th>
+
+          <td>R$ 120.000</td>
+
+          <td>R$ 145.000</td>
+
+          <td>Sim</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Sul</th>
+
+          <td>R$ 210.000</td>
+
+          <td>R$ 195.000</td>
+
+          <td>Sim</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Sudeste</th>
+
+          <td>R$ 350.000</td>
+
+          <td>R$ 410.000</td>
+
+          <td>Sim</td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <th scope="row">TOTAL GERAL</th>
+
+          <td>R$ 680.000</td>
+
+          <td>R$ 750.000</td>
+
+          <!-- O valor total preenche a última coluna correspondente à soma -->
+
+          <td>R$ 1.430.000</td>
+        </tr>
+      </tfoot>
+    </table>
+  </body>
+</html>

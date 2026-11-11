@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+    <title>ABYSSUS: A Vida das Trevas</title>
+    <style>
+        .nav-topo ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            background-color: #112240;
+            margin: 10px 0 20px 0;
+            border-radius: 4px;
+        }
+        .nav-topo li {
+            margin: 0;
+        }
+        .nav-topo a {
+            display: block;
+            color: #ffffff;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .nav-topo a:hover {
+            background-color: #64ffda;
+            color: #0a192f;
+        }
+
+        .sidebar-investigador {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(10, 25, 47, 0.95);
+            color: #64ffda;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            border: 1px solid #64ffda;
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.3);
+            z-index: 1000;
+            max-width: 220px;
+        }
+        .sidebar-investigador p {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed #64ffda;
+            padding-bottom: 5px;
+        }
+        .sidebar-investigador ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-investigador li {
+            margin-bottom: 8px;
+        }
+        .sidebar-investigador a {
+            color: #64ffda;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .sidebar-investigador a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 5px #64ffda;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar-investigador">
+        <p>DIÁRIO DO INVESTIGADOR: MAPA DE SINAIS</p>
+        <ul>
+            <li><a href="#engenharia">Setor Engenharia</a></li>
+            <li><a href="#biologia">Setor Biologia</a></li>
+            <li><a href="#curiosidades">Setor Curiosidades</a></li>
+        </ul>
+    </aside>
+
+    <div class="container">
+        
+        <nav class="nav-topo">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="estatisticas.html">Estatísticas</a></li>
+                <li><a href="diarios/missao_01.html">Diário de Bordo</a></li>
+            </ul>
+        </nav>
+
+        <header>
+            <div class="kicker">Edição Especial - Oceanografia</div>
+            <h1>ABYSSUS: A VIDA DAS TREVAS</h1>
+            <div class="subtitle">Uma jornada aos pontos mais profundos do oceano global.</div>
+            <div class="meta">Por <strong>Dra. Helena Abreu</strong> | Publicado em 14 de Outubro de 2023</div>
+        </header>
+
+        <div class="intro-grid">
+            <div>
+                <p>A zona hadal representa o ponto mais profundo dos oceanos da Terra. Localizada principalmente em fossas oceânicas, como a Fossa das Marianas, este ambiente é caracterizado pela ausência total de luz solar e pressões que esmagariam qualquer submersível convencional.</p>
+            </div>
+            <div>
+                <blockquote>
+                    "Explorar estas profundezas nos força a redefinir os limites da biologia e da engenharia moderna"
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="featured-image">
+            <img src="foto_mar.png" alt="O peixe pescador no fundo do mar">
+            <div class="image-caption">
+                Figura 1.0 - O peixe pescador (Melanocetus johnsonii) utiliza uma lanterna bioluminescente para atrair presas no breu absoluto
+            </div>
+        </div>
+
+        <section id="engenharia">
+            <h2>O Desafio da Engenharia</h2>
+            <p>Para resistir à pressão de <strong>1.100 atmosferas</strong>, os veículos de exploração (ROVs) não podem conter bolhas de ar. Eles são construídos com titânio e espumas sintáticas especiais. A temperatura da água gira em torno de 1°C a 4°C, exigindo sistemas de aquecimento para os circuitos eletrônicos.</p>
+        </section>
+
+        <section id="biologia">
+            <h2>Adaptações Biológicas</h2>
+            <p>Como a vida prospera sem fotossíntese? A resposta é a quimiossíntese. Bactérias processam compostos químicos que emergem de fendas vulcânicas, servindo de base para uma cadeia alimentar alienígena que inclui:</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Vermes tubícolas</h3>
+                    <p>Podem crescer até 2 metros de altura perto de fontes termais</p>
+                </div>
+                <div class="card">
+                    <h3>Caranguejo Yeti</h3>
+                    <p>Possui "pelos" nas garras que cultivam bactérias para alimentação</p>
+                </div>
+                <div class="card">
+                    <h3>Polvo Dumbo</h3>
+                    <p>A criatura mais fofa e rara encontrada em profundidades extremas</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="alert-box" id="curiosidades">
+            <h3>Você sabia?</h3>
+            <p>A maior profundidade conhecida é a Depressão Challenger, com quase 11.000 metros de profundidade no Oceano Pacífico.</p>
+        </div>
+
+        <footer>
+            <p>Fonte de dados: Instituto Internacional de Oceanografia - Relatório Anual de Pesquisa</p>
+            <p style="margin-top: 15px; font-size: 0.85rem;">
+                Siga nossa expedição: 
+                <a href="https://instagram.com" target="_blank" style="color: #64ffda; margin-left: 10px;">Instagram Fictício</a> | 
+                <a href="https://x.com" target="_blank" style="color: #64ffda; margin-left: 10px;">Twitter Fictício</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

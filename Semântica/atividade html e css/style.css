@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+.header {
+  background-color: #0d253f; 
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center; 
+}
+
+.header .menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+
+.hero {
+  height: 300px;
+  background-color: #e0e0e0; 
+  position: relative; 
+.selo-promocao {
+  background-color: #ff6b00; 
+  color: white;
+  padding: 10px 15px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+}
+.diferenciais {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around; 
+  gap: 20px;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+}
+
+.card-diferencial {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  padding: 20px;
+  flex: 1;
+  text-align: center;
+  border-radius: 8px;
+}
+
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 20px;
+  padding: 20px;
+}
+
+.card-destino {
+  background-color: #4a90e2; 
+  color: white;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: transform 0.3s, background-color 0.3s; /* Transição para o desafio extra */
+}
+

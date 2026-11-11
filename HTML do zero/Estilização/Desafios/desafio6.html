@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 6</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        
+        body { background-color: #f1f5f9; padding: 40px; }
+
+        /* 1. Estado padrão do card */
+        .card-servico {
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* 2. Efeito de elevação 3D ao passar o mouse */
+        .card-servico:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+        }
+
+        .card-servico h4 {
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-servico"> 
+        <h4>Desenvolvimento Web</h4> 
+        <p>Criação de sites modernos e responsivos.</p> 
+    </div>
+
+</body>
+</html>

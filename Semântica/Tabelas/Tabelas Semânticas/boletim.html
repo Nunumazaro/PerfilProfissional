@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <table border = "1">
+  <thead>
+    <tr>
+      <th scope="col">Aluno</th>
+      <th scope="col">Disciplina</th>
+      <th scope="col">Avaliação</th>
+      <th scope="col">Nota</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+    <!-- Linha 1: Abre o Aluno (4 linhas) e Matemática (2 linhas) -->
+    <tr>
+      <th scope="row" rowspan="4">Ana Souza</th>
+      <td rowspan="2">Matemática</td>
+      <td>Prova 1</td>
+      <td>8.5</td>
+    </tr>
+    <!-- Linha 2: Apenas a avaliação restante de Matemática -->
+    <tr>
+      <td>Prova 2</td>
+      <td>9.0</td>
+    </tr>
+    <!-- Linha 3: Abre Português (2 linhas) -->
+    <tr>
+      <td rowspan="2">Português</td>
+      <td>Trabalho</td>
+      <td>10.0</td>
+    </tr>
+    <!-- Linha 4: Apenas a avaliação restante de Português -->
+    <tr>
+      <td>Prova Final</td>
+      <td>9.5</td>
+    </tr>
+  </tbody>
+</table>
+
+
+</body>
+</html>

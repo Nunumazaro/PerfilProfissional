@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alertas de Rendimento e Frequência</title>
+ 
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+ 
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+ 
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <!-- Topbar Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo"></div>
+      <button class="menu-btn"><i data-lucide="menu"></i></button>
+    </div>
+
+    <div class="search-bar">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Procurar por Nome ou RA do aluno...">
+    </div>
+
+    <div class="header-right">
+      <button class="notification-btn">
+        <i data-lucide="bell"></i>
+        <span class="badge">3</span>
+      </button>
+      <div class="user-avatar">
+        <i data-lucide="user"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container Principal -->
+  <div class="app-container">
+   
+    <!-- Sidebar / Menu Lateral -->
+    <aside class="sidebar">
+      <a href="#" class="nav-item">
+        <i data-lucide="home"></i>
+        <span>Início</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="users"></i>
+        <span>Minhas Turmas</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="calendar"></i>
+        <span>Diário de Classe / Frequência</span>
+      </a>
+      <a href="#" class="nav-item active">
+        <i data-lucide="alert-triangle"></i>
+        <span>Alertas de Reprovação</span>
+      </a>
+      <a href="#" class="nav-item">
+        <i data-lucide="settings"></i>
+        <span>Configurações</span>
+      </a>
+    </aside>
+
+    <!-- Área do Conteúdo Principal -->
+    <main class="main-content">
+     
+      <!-- Título da Página -->
+      <section class="page-header">
+        <h1>Alertas de Rendimento e Frequência</h1>
+        <p>Acompanhamento de alunos com risco de reprovação no semestre atual.</p>
+      </section>
+
+      <!-- Barra de Filtros -->
+      <section class="filters-bar">
+        <div class="filters-group">
+          <select class="select-input">
+            <option>Selecionar Turma (Todas)</option>
+          </select>
+
+          <select class="select-input">
+            <option>Disciplina</option>
+          </select>
+
+          <select class="select-input">
+            <option>Motivo do Risco (Faltas, Notas, Ambos)</option>
+          </select>
+        </div>
+
+        <button class="btn-export">
+          <i data-lucide="download"></i>
+          Exportar CSV
+        </button>
+      </section>
+
+      <!-- Cards de Resumo -->
+      <section class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-red"></span>
+            <span class="card-title">Risco Alto (Ambos)</span>
+          </div>
+          <div class="card-body">
+            <span class="card-number">8</span>
+            <span class="card-label">alunos</span>
+          </div>
+          <p class="card-footer">Nota abaixo da média e faltas acima de 20%.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-orange"></span>
+            <span class="card-title">Risco por Nota</span>
+          </div>
+          <div class="card-body">
+            <span class="card-number">12</span>
+            <span class="card-label">alunos</span>
+          </div>
+          <p class="card-footer">Média atual abaixo de 6.0.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="dot dot-yellow"></span>
+            <span class="card-title">Risco por Frequência</span>
+          </div>
+          <div class="card-body">
+            <span class="card-number">5</span>
+            <span class="card-label">alunos</span>
+          </div>
+          <p class="card-footer">Próximos do limite de 25% de ausência.</p>
+        </div>
+      </section>
+
+      <!-- Tabela de Alunos -->
+      <section class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <div class="th-content">
+                  RA <i data-lucide="chevrons-up-down"></i>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  Nome do Aluno <i data-lucide="chevrons-up-down"></i>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  % Frequência <i data-lucide="chevrons-up-down"></i>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  Média Atual <i data-lucide="chevrons-up-down"></i>
+                </div>
+              </th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>18293</td>
+              <td>Ana Carolina Silva</td>
+              <td><span class="bold-val">72%</span> <span class="text-critical">(Crítico)</span></td>
+              <td>5.5</td>
+              <td>
+                <span class="status-badge status-red">
+                  <span class="dot dot-red"></span> Risco Alto
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button class="btn-action">Ver Histórico</button>
+                <button class="btn-action">Notificar</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>18294</td>
+              <td>Bruno Costa</td>
+              <td><span class="bold-val">88%</span> <span class="text-stable">(Estável)</span></td>
+              <td><span class="bold-val">4.0</span></td>
+              <td>
+                <span class="status-badge status-orange">
+                  <span class="dot dot-orange"></span> Risco Nota
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button class="btn-action">Ver Histórico</button>
+                <button class="btn-action">Notificar</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>18295</td>
+              <td>Carlos Eduardo</td>
+              <td><span class="bold-val">68%</span> <span class="text-critical">(Crítico)</span></td>
+              <td>8.0</td>
+              <td>
+                <span class="status-badge status-yellow">
+                  <span class="dot dot-yellow"></span> Risco Falta
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button class="btn-action">Ver Histórico</button>
+                <button class="btn-action">Notificar</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>18296</td>
+              <td>Daniela Souza</td>
+              <td><span class="bold-val">76%</span> <span class="text-warning">(Atenção)</span></td>
+              <td><span class="bold-val">5.8</span></td>
+              <td>
+                <span class="status-badge status-red">
+                  <span class="dot dot-red"></span> Risco Alto
+                </span>
+              </td>
+              <td class="actions-cell">
+                <button class="btn-action">Ver Histórico</button>
+                <button class="btn-action">Notificar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  
+    <table border="1">
+  <thead>
+    <tr>
+      <th>Nome do Aluno</th>
+      <th>Bimestre 1</th>
+      <th>Bimestre 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Primeiro Aluno: Carlos Eduardo -->
+    <tr>
+      <td>Carlos Eduardo</td>
+      <td>10</td>
+      <td>10</td>
+    </tr>
+    
+    <!-- Segundo Aluno: Ana Silva (com as duas disciplinas usando rowspan) -->
+    <tr>
+      <td rowspan="2">Ana Silva</td>
+      <td>Matemática: 8</td> <!-- Exemplo de nota para a primeira disciplina -->
+      <td>Matemática: 9</td>
+    </tr>
+    <tr>
+      <!-- O nome da Ana Silva foi omitido aqui porque a linha de cima já ocupa este espaço -->
+      <td>Português: 7</td>  <!-- Exemplo de nota para a segunda disciplina -->
+      <td>Português: 8</td>
+    </tr>
+  </tbody>
+</table>
+
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 5</title>
+    <style>
+        * { box-sizing: border-box; font-family: sans-serif; }
+
+        /* 1. Estilo inicial do botão */
+        .btn-enviar {
+            background-color: #10b981;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease; /* Deixa as animações suaves */
+            margin: 40px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* 2. Efeito ao passar o mouse */
+        .btn-enviar:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* 3. Efeito ao navegar via teclado (Tab) */
+        .btn-enviar:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* 4. Pseudo-elemento inserindo o ícone antes do texto */
+        .btn-enviar::before {
+            content: "✈️ ";
+            margin-right: 8px; /* Espaço entre o avião e o texto */
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-enviar">Enviar Mensagem</button>
+
+</body>
+</html>

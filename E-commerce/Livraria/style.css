@@ -1,0 +1,339 @@
+:root {
+    --primary-color: #4a3728; /* Marrom aconchegante para livros */
+    --accent-color: #d4a373;  /* Tom pastel para botões e detalhes */
+    --bg-color: #fefae0;      /* Fundo suave off-white */
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --sold-out-color: #e63946; /* Vermelho discreto para o esgotado */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* 1. ESTILIZAÇÃO DO CABEÇALHO */
+.main-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo img {
+    max-height: 50px;
+    object-fit: contain;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--accent-color);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-bar {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+}
+
+.cart-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: relative;
+    color: white;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+}
+
+/* 2. CARROSSEL DE BANNERS (Scroll Snap) */
+.hero-carousel {
+    max-width: 1200px;
+    margin: 2rem auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.carousel-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Oculta barra de scroll no Firefox */
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none; /* Oculta barra de scroll no Chrome/Safari */
+}
+
+.carousel-item {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    width: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 3 / 1; /* Mantém a proporção widescreen exigida */
+}
+
+.carousel-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.carousel-nav a {
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.carousel-nav a:hover {
+    background-color: white;
+}
+
+/* Títulos das Seções */
+.section-title {
+    text-align: center;
+    margin: 3rem 0 1.5rem 0;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    position: relative;
+}
+
+/* 3. CATEGORIAS CIRCULARES (border-radius: 50%) */
+.categories-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.categories-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.category-item img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;      /* Círculo Perfeito */
+    object-fit: cover;       /* Não distorce a imagem */
+    border: 4px solid transparent;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+/* Efeito Hover nas Categorias */
+.category-item:hover img {
+    transform: scale(1.08);   /* Leve ampliação */
+    border-color: var(--accent-color); /* Borda colorida ao passar o mouse */
+}
+
+.category-item span {
+    margin-top: 0.8rem;
+}
+
+/* 4. VITRINE DE PRODUTOS (Grid Padronizada) */
+.products-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 4rem 1rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s;
+}
+
+/* Container da Foto para evitar que o Zoom escape para fora do Card */
+.product-image-container {
+    width: 100%;
+    overflow: hidden; /* Obrigatoriedade para conter o zoom */
+    position: relative;
+}
+
+/* Padronização das Fotos da Vitrine */
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    aspect-ratio: 3 / 4; /* Proporção clássica de livro (Capa Vertical) */
+    object-fit: cover;   /* Ajusta imagens de tamanhos diferentes sem deformar */
+    transition: transform 0.5s ease; /* Transição do zoom suave */
+}
+
+/* Efeito Zoom Suave no Hover da imagem */
+.product-card:hover .product-image-container img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.buy-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.7rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+}
+
+/* 5. PRODUTO "ESGOTADO" COM FILTROS CSS */
+.product-card.sold-out .product-image-container img {
+    filter: grayscale(100%); /* Transforma a foto em Preto e Branco */
+    opacity: 0.7;             /* Redução de opacidade */
+}
+
+/* Etiqueta Flutuante Absoluta */
+.badge-sold-out {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--sold-out-color);
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 4px;
+    z-index: 5;
+    letter-spacing: 1px;
+}
+
+.text-muted {
+    color: #888888;
+}
+
+.notify-btn {
+    background-color: #666666;
+}
+
+.notify-btn:hover {
+    background-color: #444444;
+    color: white;
+}
+
+/* RODAPÉ */
+.main-footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    border-top: 5px solid var(--accent-color);
+}
+
+.main-footer p {
+    margin-bottom: 0.5rem;
+}

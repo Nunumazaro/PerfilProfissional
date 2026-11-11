@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+ <!-- Erro 1: O que falta no head que todo documento HTML5 exige? -->
+<title>Pacotes de viagem</title>
+</head>
+<body>
+
+  <header id="destaque">
+    <!-- Erro 2 e 3: Olhe o caminho do src (espaço em branco) e a falta de atributo obrigatório na img -->
+    <img src="img/logodaloja.png" width="120" height="40" alt="Logo da loja">
+
+    <nav>
+      <ul>
+        <!-- Erro 4: Uma div pode ser filha direta de uma ul? -->
+          <li><a href="index.html">Início</a></li>
+        <li><a href="carrinho.html">Carrinho</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Erro 5: Olhe o id desta section comparado com o id do header acima -->
+    <section id="destaque">
+      <!-- Erro 6: Tag de fechamento incorreta / mal aninhada -->
+      <h1>Ofertas da Semana</h2>
+      <p>Confira nossos produtos com <strong>desconto especial.</em></strong></p>
+    </section>
+
+    <section>
+      <h2>Tabela de Frete</h2>
+      <!-- Erro 7: A soma de colunas do thead bate com o colspan do tbody? -->
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Região</th>
+            <th scope="col">Prazo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sudeste</td>
+            <td>2 dias</td>
+            <td>R$ 15,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Cadastro Rápido</h2>
+      <form action="#">
+        <!-- Erro 8: O atributo for da label corresponde ao id do input? -->
+        <label for="email-cliente">Seu E-mail:</label>
+        <input type="email" id="campo-email" required>
+
+        <!-- Erro 9: Um elemento button pode ficar dentro de uma tag de link <a>? -->
+        <a href="obrigado.html">
+          <button type="submit">Cadastrar</button>
+        </a>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+        body { background-color: #f8fafc; padding: 40px; }
+
+        /* 1. Estrutura do card */
+        .pricing-card.destaque {
+            width: 300px;
+            background-color: #ffffff;
+            border: 2px solid #6366f1;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        /* 2. Título em caixa alta roxo */
+        .pricing-card.destaque .plano {
+            color: #6366f1;
+            text-transform: uppercase;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        /* 3. Preço grande e destacado */
+        .pricing-card.destaque .preco {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        /* Estilização básica da lista de recursos */
+        .pricing-card.destaque .recursos {
+            list-style: none;
+            margin-bottom: 24px;
+            color: #475569;
+        }
+        .pricing-card.destaque .recursos li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* 4. Botão ocupando toda a largura */
+        .pricing-card.destaque .btn-assinar {
+            width: 100%;
+            background-color: #6366f1;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pricing-card destaque"> 
+        <h3 class="plano">Plano Pro</h3> 
+        <div class="preco">R$ 59/mês</div> 
+        <ul class="recursos"> 
+            <li>Acesso Ilimitado</li> 
+            <li>Suporte Prioritário 24/7</li> 
+            <li>Projetos Ilimitados</li> 
+        </ul> 
+        <button class="btn-assinar">Assinar Agora</button> 
+    </div>
+
+</body>
+</html>
+

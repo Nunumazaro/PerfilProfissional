@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+        /* 1. Alinha a logo à esquerda e o menu à direita */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #f8fafc;
+        }
+
+        /* 2. Coloca os itens do menu lado a lado e remove as bolinhas da lista */
+        .menu {
+            display: flex;
+            gap: 20px;
+            list-style: none; 
+        }
+
+        /* 3. Estiliza os links tirando o sublinhado */
+        .menu a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar"> 
+        <div class="logo"><strong>MyBrand</strong></div> 
+        <ul class="menu"> 
+            <li><a href="#">Home</a></li> 
+            <li><a href="#">Sobre</a></li> 
+            <li><a href="#">Contato</a></li> 
+        </ul> 
+    </header>
+
+</body>
+</html>

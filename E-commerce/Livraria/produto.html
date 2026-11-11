@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O problema dos dois corpos - Livraria Original</title>
+    <!-- Importa o seu arquivo style.css existente para manter o cabeçalho e rodapé idênticos -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- ESTILOS EXCLUSIVOS DA PÁGINA DE PRODUTO --- */
+        .product-page-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Trilha de navegação (Breadcrumb) */
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Container que ativa o Flexbox para criar o layout de Duas Colunas */
+        .product-detail-layout {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Coluna da Esquerda: Galeria */
+        .product-gallery-col {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+        }
+        
+        /* Foto principal quadrada conforme regra do PDF (aspect-ratio: 1/1) */
+        .main-product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        /* Miniaturas horizontais */
+        .thumb-gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .thumb-item {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        /* Efeito de borda destacada pedido na rubrica do professor */
+        .thumb-item:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* Coluna da Direita: Informações de Compra */
+        .product-info-col {
+            flex: 1;
+            min-width: 300px;
+        }
+        .product-info-col h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .author-text {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .stars-rating {
+            color: #ffb703;
+            margin-bottom: 1rem;
+        }
+        .product-prices {
+            margin-bottom: 1.5rem;
+        }
+        .old-price-value {
+            text-decoration: line-through;
+            color: #888;
+            margin-right: 10px;
+        }
+        .current-price-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        .selector-group {
+            margin-bottom: 1.5rem;
+        }
+        .selector-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .selector-group select {
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            width: 200px;
+        }
+
+        /* Reutiliza o estilo do seu botão padrão da vitrine */
+        .btn-add-to-cart {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .btn-add-to-cart:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* --- SEÇÃO DA TABELA SEMÂNTICA --- */
+        .tech-specs-section {
+            margin-top: 3rem;
+        }
+        .tech-specs-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .specs-table caption {
+            text-align: left;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .specs-table th, .specs-table td {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+        }
+        .specs-table th {
+            background-color: #f5f5f5;
+            width: 25%;
+        }
+        /* Efeito zebrado exigido pelo professor usando :nth-child(even) */
+        .specs-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REUTILIZAÇÃO DO SEU CABEÇALHO ORIGINAL -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <!-- 📸 IMAGEM: COLOQUE O CAMINHO DO LOGOTIPO DA SUA LIVRARIA ABAIXO -->
+                <img src="Book-Sun-Shining-Through-Open-Page-PNG.png" alt="Logotipo Livraria Original">
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Livros</a></li>
+                    <li><a href="#">Papelaria</a></li>
+                    <li><a href="#">Colecionadores</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <input type="text" class="search-bar" placeholder="Pesquisar livros...">
+                <a href="carrinho.html" class="cart-btn">🛒 <span class="cart-count">1</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="product-page-container">
+        <!-- Trilha de Navegação Semântica (Breadcrumb) -->
+        <nav class="breadcrumb">
+            <a href="index.html">Início</a> &gt; <a href="#">Livros</a> &gt; <a href="#">Pré-venda</a> &gt; O problema dos dois corpos
+        </nav>
+
+        <!-- LAYOUT DE DUAS COLUNAS COMPLETO -->
+        <div class="product-detail-layout">
+            
+            <!-- COLUNA DA ESQUERDA: GALERIA DE FOTOS DO LIVRO -->
+            <div class="product-gallery-col">
+                <!-- 📸 IMAGEM PRINCIPAL: COLOQUE A FOTO GRANDE DA CAPA DO LIVRO ABAIXO -->
+                <img src="images.jpg" alt="Capa Ampliada do Livro" class="main-product-img">
+                
+                <!-- Galeria de miniaturas exigida pela especificação -->
+                <div class="thumb-gallery">
+                    <!-- 📸 MINIATURA 1: COLOQUE A PRIMEIRA FOTO DE DETALHE DO LIVRO -->
+                    <img src="images.jpg" alt="Detalhe do livro 1" class="thumb-item">
+                    <!-- 📸 MINIATURA 2: COLOQUE A SEGUNDA FOTO DE DETALHE DO LIVRO -->
+                    <img src="images.jpg" alt="Detalhe do livro 2" class="thumb-item">
+                    <!-- 📸 MINIATURA 3: COLOQUE A TERCEIRA FOTO DE DETALHE DO LIVRO -->
+                    <img src="images.jpg" alt="Detalhe do livro 3" class="thumb-item">
+                </div>
+            </div>
+
+            <!-- COLUNA DA DIREITA: INFORMAÇÕES TÉCNICAS E BOTÃO -->
+            <div class="product-info-col">
+                <h1>𝑶 𝒑𝒓𝒐𝒃𝒍𝒆𝒎𝒂 𝒅𝒐𝒔 𝒅𝒐𝒊𝒔 𝒄𝒐𝒓𝒑𝒐𝒔 - (Pré-venda)</h1>
+                <p class="author-text">Por Ali Hazelwood</p>
+                
+                <div class="stars-rating">⭐⭐⭐⭐⭐ (4.9)</div>
+                
+                <div class="product-prices">
+                    <span class="old-price-value">R$ 89,90</span>
+                    <span class="current-price-value">R$ 69,90</span>
+                </div>
+
+                <!-- Campo select exigido pelo projeto -->
+                <div class="selector-group">
+                    <label for="edition-select">Escolha a Edição:</label>
+                    <select id="edition-select" name="edicao">
+                        <option value="capa-dura">Capa Dura + Brinde Especial</option>
+                        <option value="Brochura">Brochura Tradicional</option>
+                    </select>
+                </div>
+
+                <!-- Botão estruturado com tag <a> apontando real para carrinho.html -->
+                <a href="carrinho.html" class="btn-add-to-cart">Adicionar ao Carrinho</a>
+            </div>
+
+        </div>
+
+        <!-- TABELA DE ESPECIFICAÇÕES TÉCNICAS (Com tags semânticas obrigatórias) -->
+        <section class="tech-specs-section">
+            <h2>Especificações Técnicas</h2>
+            <table class="specs-table">
+                <caption>Ficha detalhada de publicação e dimensões do produto</caption>
+                <tbody>
+                    <tr>
+                        <th scope="row">Autor</th>
+                        <td>Ali Hazelwood</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Editora</th>
+                        <td>Editora Original</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Idioma</th>
+                        <td>Português</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Número de Páginas</th>
+                        <td>400 páginas</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Acabamento</th>
+                        <td>Capa dura com relevo dourado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>

@@ -1,0 +1,47 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+  </head>
+
+  <body>
+    <table border="1">
+      <thead>
+        <!-- Nível 1 das Colunas -->
+
+        <tr>
+          <th id="ano2025" colspan="2">Ano 2025</th>
+        </tr>
+
+        <!-- Nível 2 das Colunas -->
+
+        <tr>
+          <th id="q1">1º Trimestre</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <!-- Nível 1 das Linhas -->
+
+          <th id="filial-sp">Filial São Paulo</th>
+        </tr>
+
+        <tr>
+          <!-- Nível 2 das Linhas -->
+
+          <th id="prod-a">Produto A</th>
+
+          <!-- RESOLUÇÃO DO DESAFIO: Célula vinculada a todos os seus 4 contextos -->
+
+          <td headers="ano2025 q1 filial-sp prod-a">1.500 unidades</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

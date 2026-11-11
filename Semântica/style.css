@@ -1,0 +1,24 @@
+.card{
+    width: 350px;
+    border: 1px solid #ccc;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6; /*espaçamento entre linhas texto*/
+}
+
+.card header h2{
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.card img{
+    width: 100%;
+    border-radius: 8px;
+}
+
+figcaption{
+    font-size: 0.8rem;
+    color:#666;
+    text-align: center;
+    margin-top:5px
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido - Livraria Original</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- ESTILOS EXCLUSIVOS DA PÁGINA DE CADASTRO/CHECKOUT --- */
+        .checkout-page-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .checkout-page-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .main-checkout-form fieldset {
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--card-bg);
+        }
+        .main-checkout-form legend {
+            font-weight: bold;
+            color: var(--primary-color);
+            padding: 0 10px;
+            font-size: 1.1rem;
+        }
+
+        .input-block {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.2rem;
+        }
+        .input-block label {
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .input-block input, .input-block select {
+            padding: 0.7rem;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        /* ESTILIZAÇÃO AVANÇADA VIA PSEUDO-CLASSES (Exigência do Professor) */
+        .input-block input:focus, .input-block select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(74, 55, 40, 0.3);
+        }
+        /* Borda suave verde se estiver correto ao focar */
+        .input-block input:focus:valid, .input-block select:focus:valid {
+            border-color: #2b9348;
+            box-shadow: 0 0 8px rgba(43, 147, 72, 0.4);
+        }
+        /* Borda suave vermelha se estiver incorreto/vazio ao focar */
+        .input-block input:focus:invalid, .input-block select:focus:invalid {
+            border-color: #e63946;
+            box-shadow: 0 0 8px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Estrutura visual das formas de pagamento */
+        .payment-flex-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 0.5rem;
+        }
+        .payment-option-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #fafafa;
+        }
+        .payment-option-card img {
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .terms-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1.5rem 0;
+            font-weight: bold;
+        }
+        .btn-submit-order {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-submit-order:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <!-- 📸 IMAGEM: LOGOTIPO DA SUA LIVRARIA -->
+                <img src="Book-Sun-Shining-Through-Open-Page-PNG.png" alt="Logotipo Livraria Original">
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="carrinho.html">🛒 Carrinho</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-page-container">
+        <h2>Concluir Cadastro e Pagamento</h2>
+
+        <form action="#" method="POST" class="main-checkout-form">
+            
+            <!-- BLOCO 1: DADOS PESSOAIS -->
+            <fieldset>
+                <legend>Dados Pessoais</legend>
+                
+                <div class="input-block">
+                    <label for="txt-nome">Nome Completo *</label>
+                    <input type="text" id="txt-nome" name="nome" required placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-email">E-mail *</label>
+                    <input type="email" id="txt-email" name="email" required placeholder="exemplo@email.com">
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-cpf">CPF *</label>
+                    <input type="text" id="txt-cpf" name="cpf" required placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}">
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-tel">Telefone/WhatsApp *</label>
+                    <input type="tel" id="txt-tel" name="telefone" required placeholder="(11) 99999-9999">
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-nasc">Data de Nascimento *</label>
+                    <input type="date" id="txt-nasc" name="data_nascimento" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-senha">Senha de Acesso *</label>
+                    <input type="password" id="txt-senha" name="senha" required minlength="6" placeholder="Mínimo 6 caracteres">
+                </div>
+
+                <div class="input-block">
+                    <label for="file-avatar">Foto de Perfil/Avatar (Opcional)</label>
+                    <input type="file" id="file-avatar" name="avatar" accept="image/*">
+                </div>
+            </fieldset>
+
+            <!-- BLOCO 2: ENDEREÇO DE ENTREGA -->
+            <fieldset>
+                <legend>Endereço de Entrega</legend>
+
+                <div class="input-block">
+                    <label for="txt-cep">CEP *</label>
+                    <input type="text" id="txt-cep" name="cep" required placeholder="00000-000">
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-rua">Rua/Logradouro *</label>
+                    <input type="text" id="txt-rua" name="rua" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-num">Número *</label>
+                    <input type="text" id="txt-num" name="numero" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-comp">Complemento</label>
+                    <input type="text" id="txt-comp" name="complemento" placeholder="Apto, bloco, etc.">
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-bairro">Bairro *</label>
+                    <input type="text" id="txt-bairro" name="bairro" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="txt-cidade">Cidade *</label>
+                    <input type="text" id="txt-cidade" name="cidade" required>
+                </div>
+
+                <div class="input-block">
+                    <label for="sel-estado">Estado *</label>
+                    <select id="sel-estado" name="estado" required>
+                        <option value="">Selecione seu Estado...</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="MG">Minas Gerais</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- BLOCO 3: FORMA DE PAGAMENTO (Com Ícones) -->
+            <fieldset>
+                <legend>Forma de Pagamento</legend>
+                <div class="payment-flex-wrapper">
+                    
+                    <label class="payment-option-card">
+                        <input type="radio" name="pagamento" value="pix" required>
+                        <!-- 📸 IMAGEM: COLOQUE O ÍCONE DO PIX ABAIXO -->
+                        <img src="img/icon-pix.png" alt="Pix">
+                        <span>PIX (Aprovação imediata)</span>
+                    </label>
+
+                    <label class="payment-option-card">
+                        <input type="radio" name="pagamento" value="cartao">
+                        <!-- 📸 IMAGEM: COLOQUE O ÍCONE DE CARTÃO DE CRÉDITO ABAIXO -->
+                        <img src="img/icon-cartao.png" alt="Cartão de Crédito">
+                        <span>Cartão de Crédito (Até 12x)</span>
+                    </label>
+
+                    <label class="payment-option-card">
+                        <input type="radio" name="pagamento" value="boleto">
+                        <!-- 📸 IMAGEM: COLOQUE O ÍCONE DE BOLETO BANCÁRIO ABAIXO -->
+                        <img src="img/icon-boleto.png" alt="Boleto">
+                        <span>Boleto Bancário</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+            <!-- Termos Obrigatórios -->
+            <div class="terms-row">
+                <input type="checkbox" id="chk-termos" name="termos" required>
+                <label for="chk-termos">Aceito os Termos de Uso do site *</label>
+            </div>

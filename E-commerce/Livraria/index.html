@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livraria Original - Vitrine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. IDENTIDADE VISUAL NO CABEÇALHO -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <!-- COLOQUE AQUI: O caminho para a imagem do seu logotipo (SVG ou PNG) -->
+                <img src="Book-Sun-Shining-Through-Open-Page-PNG.png" alt="Logotipo da Livraria Original com formato de um livro aberto" width="150" height="50">
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Livros</a></li>
+                    <li><a href="#">Papelaria</a></li>
+                    <li><a href="#">Colecionadores</a></li>
+                    <li><a href="cadastro.html">👤 Entrar/Cadastrar</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <input type="text" placeholder="Buscar livros..." class="search-bar">
+                <button class="cart-btn" aria-label="Carrinho de compras">
+                    🛒 <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. BANNER PRINCIPAL COM CARROSSEL (Scroll Snap) -->
+        <section class="hero-carousel">
+            <div class="carousel-container">
+                <!-- Banner 1 -->
+                <div class="carousel-item" id="banner1">
+                    <!-- COLOQUE AQUI: Link do Banner 1 (Recomendado: 1200x400) -->
+                    <img src="banner.jpg" alt="Banner promocional: Festival de Literatura Clássica com até 50% de desconto" width="1200" height="400">
+                </div>
+                <!-- Banner 2 -->
+                <div class="carousel-item" id="banner2">
+                    <!-- COLOQUE AQUI: Link do Banner 2 -->
+                    <img src="J&E.jpeg" alt="Banner de Lançamento: O conto de Jacks & Evangeline já disponível" width="1200" height="400">
+                </div>
+                <!-- Banner 3 -->
+                <div class="carousel-item" id="banner3">
+                    <!-- COLOQUE AQUI: Link do Banner 3 -->
+                    <img src="image.jpeg" alt="Banner de Brinde: Ganhe um marcador de páginas exclusivo em compras acima de R$100" width="1200" height="400">
+                </div>
+            </div>
+            <!-- Indicadores de navegação do carrossel -->
+            <div class="carousel-nav">
+                <a href="#banner1" aria-label="Ir para banner 1"></a>
+                <a href="#banner2" aria-label="Ir para banner 2"></a>
+                <a href="#banner3" aria-label="Ir para banner 3"></a>
+            </div>
+        </section>
+
+        <!-- 3. NAVEGAÇÃO POR CATEGORIAS (Imagens Circulares) -->
+        <section class="categories-section">
+            <h2 class="section-title">Navegue por Categorias</h2>
+            <div class="categories-grid">
+                
+                <!-- Categoria 1 -->
+                <a href="#" class="category-item">
+                    <!-- COLOQUE AQUI: Foto quadrada para a categoria 1 -->
+                    <img src="adversariadvilao.jpg" alt="Categoria Lançamentos" width="150" height="150">
+                    <span>Lançamentos</span>
+                </a>
+
+                <!-- Categoria 2 -->
+                <a href="#" class="category-item">
+                    <!-- COLOQUE AQUI: Foto quadrada para a categoria 2 -->
+                    <img src="download.jpg" alt="Categoria Ficção Científica" width="150" height="150">
+                    <span>Ficção Científica</span>
+                </a>
+
+                <!-- Categoria 3 -->
+                <a href="#" class="category-item">
+                    <!-- COLOQUE AQUI: Foto quadrada para a categoria 3 -->
+                    <img src="Luxo.jpg" alt="Categoria Edições de Luxo" width="150" height="150">
+                    <span>Edições de Luxo</span>
+                </a>
+
+                <!-- Categoria 4 -->
+                <a href="#" class="category-item">
+                    <!-- COLOQUE AQUI: Foto quadrada para a categoria 4 -->
+                    <img src="papelaria.jpg" alt="Categoria Papelaria" width="150" height="150">
+                    <span>Papelaria</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 4. VITRINE DE PRODUTOS PADRONIZADA (Grid) -->
+                <!-- 4. VITRINE DE PRODUTOS PADRONIZADA (Grid) -->
+        <section class="products-section">
+            <h2 class="section-title">Destaques da Semana</h2>
+            <div class="products-grid">
+
+                <!-- Livro 1 -->
+                <article class="product-card">
+                    <!-- LINK NA IMAGEM -->
+                    <a href="produto.html">
+                        <figure class="product-image-container">
+                            <img src="escape-me.jpg" alt="Capa do Livro Nome do Livro 1 - Edição Especial com detalhes dourados" width="300" height="400" loading="lazy">
+                        </figure>
+                    </a>
+                    <div class="product-info">
+                        <!-- LINK NO TÍTULO -->
+                        <h3 class="product-title">
+                            <a href="produto.html" style="text-decoration: none; color: inherit;">景𝒔𝒄𝒂𝒑𝒆 𝑴𝒆 - 𝑻𝒂𝒉𝒆𝒓𝒆 𝑴𝒂𝒇𝒊</a>
+                        </h3>
+                        <p class="product-price">R$ 98,42 </p>
+                        <!-- LINK NO BOTÃO -->
+                        <button class="buy-btn" onclick="window.location.href='produto.html'">Comprar</button>
+                    </di>
+                </article>
+
+                <!-- Livro 2 -->
+                <article class="product-card">
+                    <a href="produto.html">
+                        <figure class="product-image-container">
+                            <img src="images.jpg" alt="Capa do Livro Nome do Livro 2 - Capa dura cor azul" width="300" height="400" loading="lazy">
+                        </figure>
+                    <div class="product-info">
+                        <h3 class="product-title">
+                            <a href="produto.html" style="text-decoration: none; color: inherit;">𝑶 𝒑𝒓𝒐𝒃𝒍𝒆𝒎𝒂 𝒅𝒐𝒔 𝒅𝒐𝒊𝒔 𝒄𝒐𝒓𝒑𝒐𝒔 - 𝑨𝒍𝒊 𝑯𝒂𝒛𝒆𝒍𝒘𝒐𝒐𝒅 (Pré -venda)</a>
+                        </h3>
+                        <p class="product-price">R$ 69,90</p>
+                        <button class="buy-btn" onclick="window.location.href='produto.html'">Comprar</button>
+                    </div>
+                </article>
+
+                <!-- Livro 3 -->
+                <article class="product-card">
+                    <a href="produto.html">
+                        <figure class="product-image-container">
+                            <img src="powerless.jpg" alt="Capa do Livro Nome do Livro 3 - Ilustração de fantasia" width="300" height="400" loading="lazy">
+                        </figure>
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">
+                            <a href="produto.html" style="text-decoration: none; color: inherit;">𝑷𝒐𝒘𝒆𝒓𝒍𝒆𝒔𝒔 (𝒗𝒍.1) - 𝑳𝒂𝒖𝒓𝒆𝒏 𝑹𝒐𝒃𝒆𝒓𝒕𝒔</a>
+                        </h3>
+                        <p class="product-price">R$ 51,02  </p>
+                        <button class="buy-btn" onclick="window.location.href='produto.html'">Comprar</button>
+                    </div>
+                </article>
+
+                <!-- Livro 4 -->
+                <article class="product-card">
+                    <a href="produto.html">
+                        <figure class="product-image-container">
+                            <img src="deviln.jpg" alt="Capa do Livro Nome do Livro 4 - Estilo Minimalista" width="300" height="400" loading="lazy">
+                        </figure>
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">
+                            <a href="produto.html" style="text-decoration: none; color: inherit;">𝑪𝒐𝒓𝒓𝒖𝒑𝒕 (𝑫𝒆𝒗𝒊𝒍'𝒔 𝑵𝒊𝒈𝒉𝒕 𝑳𝒊𝒗𝒓𝒐 1)- 𝑷𝒆𝒏𝒆𝒍𝒐𝒑𝒆 𝑫𝒐𝒖𝒈𝒍𝒂𝒔</a>
+                        </h3>
+                        <p class="product-price">R$ 80,37 </p>
+                        <button class="buy-btn" onclick="window.location.href='produto.html'">Comprar</button>
+                    </div>
+                </article>
+
+                <!-- Livro 5 -->
+                <article class="product-card">
+                    <a href="produto.html">
+                        <figure class="product-image-container">
+                            <img src="pati.webp" alt="Capa do Livro Nome do Livro 5 - Romance contemporâneo" width="300" height="400" loading="lazy">
+                        </figure>
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">
+                            <a href="produto.html" style="text-decoration: none; color: inherit;">𝑷𝒂𝒕𝒊𝒏𝒂𝒏𝒅𝒐 𝒏𝒐 𝒂𝒎𝒐𝒓 -𝑳𝒚𝒏𝒏 𝑷𝒂𝒊𝒏𝒕𝒆𝒓</a>
+                        </h3>
+                        <p class="product-price">R$ 42,46 </p>
+                        <button class="buy-btn" onclick="window.location.href='produto.html'">Comprar</button>
+                    </div>
+                </article>
+
+                <!-- Livro 6 (ESGOTADO) -->
+                <article class="product-card sold-out">
+                    <a href="produto.html">
+                        <figure class="product-image-container">
+                            <span class="badge-sold-out">ESGOTADO</span>
+                            <img src="aaron.jpeg" alt="Capa do Livro Esgotado - Raridade esgotada temporariamente" width="300" height="400" loading="lazy">
+                        </figure>
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">
+                            <a href="produto.html" style="text-decoration: none; color: inherit;">𝑴𝒆𝒔𝒕𝒂𝒖𝒓𝒂-𝑴𝒆/ 𝑬𝒅𝒊𝒄̧𝒂̃𝒐 𝑫𝒆 𝑳𝒖𝒙𝒐 𝑳𝒊𝒎𝒊𝒕𝒂𝒅𝒂: 4 - 𝑻𝒂𝒉𝒆𝒓𝒆𝒉 𝑴𝒂𝒇𝒊</a>
+                        </h3>
+                        <p class="product-price">---</p>
+                        <!-- Botão desativado por estar esgotado, mas se clicado também leva à página para ver detalhes -->
+                        <button class="buy-btn" onclick="window.location.href='produto.html'">Ver Detalhes</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
